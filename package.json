@@ -10,6 +10,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "check": "node --check preset/tool-bootstrap.mjs && node --test"
+    "check": "node --check preset/tool-bootstrap.mjs && node --check verify/check-preset.mjs && node --test && node verify/check-preset.mjs",
+    "verify": "node verify/check-preset.mjs"
   }
 }

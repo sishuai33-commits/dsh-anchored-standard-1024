@@ -80,12 +80,22 @@ cp -R dsh-anchored-standard-1024/preset ~/.dsh/.agent-presets/anchored-standard-
 rm -rf ~/.dsh/.agent-presets/anchored-standard-1024
 ```
 
-## 验证
+## 验证（三层，越靠前越可靠）
 
-```bash
-npm test        # 14 个 bootstrap 过滤器单测
-npm run check   # 语法检查 + 单测
-```
+1. **单测**——14 个 bootstrap 过滤器确定性测试，无需模型端点，CI 每次 push 必跑：
+   ```bash
+   npm test
+   ```
+2. **官方组合校验**——把 preset 临时放进一个 root，用 harness 自己的
+   `discoverPresets` 验证（与 preset 选择器同一条代码路径，能抓坏行/缺文件）。
+   需要本机已装 DeepSeek Harness：
+   ```bash
+   npm run verify   # node verify/check-preset.mjs
+   npm run check    # 语法 + 单测 + 组合校验
+   ```
+3. **真实端点冒烟（手动可选）**——安装 preset 后开新会话，解压
+   `session.jsonl.zstd` 检查第一个 `request/header`：`config.maxTokens == 1024`
+   且 `tools == ["bash","read"]`。CI 不跑这层（需要模型凭证）。
 
 ## 文件
 

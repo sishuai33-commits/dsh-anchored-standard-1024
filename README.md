@@ -100,12 +100,25 @@ Uninstall:
 rm -rf ~/.dsh/.agent-presets/anchored-standard-1024
 ```
 
-## Verify
+## Verify (three layers, most reliable first)
 
-```bash
-npm test        # 14 unit tests for the bootstrap filters
-npm run check   # syntax check + tests
-```
+1. **Unit tests** — 14 deterministic tests for the three bootstrap filters,
+   no model endpoint, runs in CI on every push:
+   ```bash
+   npm test
+   ```
+2. **Official composition validation** — stages the preset in a temp root and
+   runs the harness's own `discoverPresets` validation (same code path the
+   preset picker uses; catches broken rows / missing files). Requires a local
+   DeepSeek Harness install:
+   ```bash
+   npm run verify   # node verify/check-preset.mjs
+   npm run check    # syntax + unit tests + composition validation
+   ```
+3. **Real-endpoint smoke (manual, optional)** — install the preset, open a new
+   session, then inspect `session.jsonl.zstd`: the first `request/header` must
+   have `config.maxTokens == 1024` and `tools == ["bash","read"]`. CI does not
+   run this layer because it would need model credentials.
 
 ## Files
 
