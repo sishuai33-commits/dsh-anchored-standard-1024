@@ -1,0 +1,19 @@
+dsh-anchored-standard-1024
+Copyright (c) 2026 commander
+
+This project is a derived work of:
+
+  xiaobright/dsh-anchored-standard
+  https://github.com/xiaobright/dsh-anchored-standard
+  (MIT License, Copyright by its contributors)
+
+Changes in this variant:
+- bootstrap tool schema: bash + read (upstream: bash + str_replace_editor)
+- first-request output cap: 1024 tokens
+- promotion signal: tool/call OR assistant/message ("either")
+- explicit first-request context strip by message source kind
+  (skill-catalog, agent-instructions)
+
+The DeepSeek Harness and its official presets are trademarks / copyrighted
+works of their respective owners. This project is an independent community
+preset and is not affiliated with or endorsed by DeepSeek.

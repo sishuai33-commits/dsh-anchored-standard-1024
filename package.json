@@ -1,0 +1,15 @@
+{
+  "name": "dsh-anchored-standard-1024",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Two-phase DeepSeek Harness agent preset: Minimal-aligned bootstrap (bash + read, 1024-token output cap, no auto-injected context), then the full Standard catalog after the first durable tool call or reply.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check preset/tool-bootstrap.mjs && node --test"
+  }
+}
